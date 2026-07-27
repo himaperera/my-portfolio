@@ -1318,3 +1318,199 @@ html {
     padding: 24px;
   }
 }
+/* =========================================
+   EXPERIENCE & EDUCATION HUB STYLING
+========================================= */
+.interactive-exp-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background animated glowing blobs */
+.exp-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  z-index: 0;
+  animation: blobFloat 14s infinite alternate ease-in-out;
+  pointer-events: none;
+}
+
+.exp-blob-1 {
+  width: 280px;
+  height: 280px;
+  background: var(--btn-color);
+  top: -60px;
+  left: -40px;
+}
+
+.exp-blob-2 {
+  width: 260px;
+  height: 260px;
+  background: var(--accent-pink);
+  bottom: -60px;
+  right: -40px;
+  animation-delay: -7s;
+}
+
+/* Header Row & Filter Tabs */
+.exp-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.exp-filter-tabs {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.exp-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer !important;
+  transition: all 0.3s ease;
+}
+
+.exp-tab-btn:hover {
+  color: #ffffff;
+}
+
+.exp-tab-btn.active {
+  background: rgba(217, 176, 255, 0.15);
+  color: var(--glow-color);
+  box-shadow: 0 0 15px rgba(217, 176, 255, 0.2);
+}
+
+/* =========================================
+   GITHUB ACTIVITY & STATS CARD STYLES
+========================================= */
+.github-stats-card {
+  background-color: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+}
+
+.github-content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.github-stat-box-container,
+.github-streak-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.github-img-responsive {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .github-content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Clickable Experience Item */
+.clickable-exp-item {
+  cursor: pointer !important;
+  position: relative;
+}
+
+.click-hint-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--glow-color);
+  opacity: 0.7;
+  margin-top: 6px;
+  display: inline-block;
+  transition: opacity 0.3s;
+}
+
+.clickable-exp-item:hover .click-hint-text {
+  opacity: 1;
+}
+
+/* Experience Detail Modal */
+.exp-detail-modal {
+  max-width: 480px !important;
+  gap: 24px !important;
+}
+
+.exp-modal-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 16px;
+}
+
+.exp-modal-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 6px;
+}
+
+.exp-modal-org {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.exp-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exp-modal-date-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-pink);
+  background: rgba(255, 27, 107, 0.1);
+  padding: 6px 12px;
+  border-radius: 8px;
+  width: fit-content;
+  border: 1px solid rgba(255, 27, 107, 0.2);
+}
+
+.exp-modal-desc {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-main);
+}

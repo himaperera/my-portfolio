@@ -28,11 +28,15 @@ function Reveal({ children, delay = 0, className = '', direction = 'up', id }) {
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
-  const [showModal, setShowModal] = useState(false); // Controls the Get In Touch popup
+  const [showModal, setShowModal] = useState(false);
   const [emailMessage, setEmailMessage] = useState('');
   
-  // State for the Tech Stack Clickable Popup
+  // State for Tech Stack Clickable Popup
   const [selectedTech, setSelectedTech] = useState(null);
+
+  // State for Experience & Education Hub (Filter Tab & Detailed Modal)
+  const [expFilter, setExpFilter] = useState('all'); // 'all', 'experience', 'education'
+  const [selectedExpItem, setSelectedExpItem] = useState(null);
 
   const cursorDotRef = useRef(null);
   const cursorOutlineRef = useRef(null);
@@ -57,7 +61,6 @@ function App() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // Reset scroll and URL hash on initial load so splash screen shows correctly
   useEffect(() => {
     window.scrollTo(0, 0);
     if (window.location.hash) {
@@ -65,10 +68,9 @@ function App() {
     }
   }, []);
 
-  // Lock scrolling when splash screen, modal, or tech popup is active
   useEffect(() => {
-    document.body.style.overflow = showSplash || showModal || selectedTech ? 'hidden' : 'auto';
-  }, [showSplash, showModal, selectedTech]);
+    document.body.style.overflow = showSplash || showModal || selectedTech || selectedExpItem ? 'hidden' : 'auto';
+  }, [showSplash, showModal, selectedTech, selectedExpItem]);
 
   const handleSendEmail = (e) => {
     e.preventDefault();
@@ -91,14 +93,66 @@ function App() {
     { title: "Taste of Ceylon", desc: "A responsive and interactive web interface focused on high visual quality and cross-browser compatibility.", tech: ["PHP", "HTML", "CSS"], github: "https://github.com/yourusername/taste-of-ceylon", img: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600&auto=format&fit=crop" }
   ];
 
-  // Helper function to count how many projects use a specific tech stack item
+  // Comprehensive data list for Experience and Education items with detailed descriptions
+  const experienceData = [
+    {
+      id: "exp-1",
+      type: "experience",
+      role: "Full Stack Developer",
+      organization: "Department of Agrarian Development",
+      date: "Jun 2026 — Present",
+      logo: "image.png",
+      description: "Working as a core Full Stack Developer building scalable internal web portals, managing database architectures, optimizing RESTful APIs, and collaborating with cross-functional teams to digitize public sector workflows."
+    },
+    {
+      id: "edu-1",
+      type: "education",
+      role: "Software Engineering, B.Sc. (Hons)",
+      organization: "NSBM Green University",
+      date: "3rd Year Student",
+      logo: "NSBM-LOGO.png",
+      description: "Pursuing a comprehensive Bachelor of Science degree in Software Engineering. Focused on advanced data structures, software quality assurance, mobile app engineering with Flutter, and robust backend architectures."
+    },
+    {
+      id: "edu-2",
+      type: "education",
+      role: "Master Programme",
+      organization: "Developer Stack",
+      date: "2025 April — Present",
+      logo: "logo 2.png",
+      description: "Advanced immersive technical master program focusing on modern full-stack developer stacks, enterprise web deployment pipelines, state management, and production-grade software engineering best practices."
+    },
+    {
+      id: "edu-3",
+      type: "education",
+      role: "Information Technology Diploma",
+      organization: "IMBS Green Campus",
+      date: "2025 May — 2026 June",
+      logo: "images (1).jpg",
+      description: "Successfully completed professional foundational diploma in Information Technology covering core programming principles, database management systems, networking concepts, and systems analysis."
+    },
+    {
+      id: "edu-4",
+      type: "education",
+      role: "English Certificate",
+      organization: "Rajarata University Sri Lanka",
+      date: "2023 Jan — 2024 Jan",
+      logo: "images r.png",
+      description: "Completed specialized English language proficiency coursework enhancing professional communication, technical documentation writing, and cross-cultural collaboration capabilities."
+    }
+  ];
+
+  const filteredExperience = experienceData.filter(item => {
+    if (expFilter === 'all') return true;
+    return item.type === expFilter;
+  });
+
   const getProjectCountForTech = (techName) => {
     return featuredProjects.filter(p => 
       p.tech.some(t => t.toLowerCase().includes(techName.toLowerCase()))
     ).length;
   };
 
-  // Helper function to assign a proficiency score out of 100 based on tech stack
   const getProficiencyScore = (techName) => {
     const scores = {
       "React": 92, "HTML5": 95, "CSS3": 95, "JavaScript": 90, "Tailwind CSS": 88,
@@ -128,7 +182,6 @@ function App() {
           <a href="#projects">Projects</a>
         </div>
 
-        {/* Trigger button for Modal */}
         <button onClick={() => setShowModal(true)} className="glow-btn nav-button-size">
           Get In Touch
         </button>
@@ -184,7 +237,7 @@ function App() {
           {/* Card 2: Profile */}
           <Reveal className="bento-card modern-profile-card" delay={0.1}>
             <div className="profile-img-container">
-              <img src="profile4.jpeg" alt="Himaya" />
+              <img src="profile 5c.png" alt="Himaya" />
             </div>
             <h2 className="profile-name">Himaya Sandamini</h2>
             <div className="profile-stats-row">
@@ -194,64 +247,59 @@ function App() {
             </div>
           </Reveal>
 
-          {/* Card 3: Experience */}
-          <Reveal id="experience" className="bento-card experience-card col-span-3" delay={0.15}>
-            <div className="section-label">~/experience --log</div>
-            
-            <div className="experience-timeline">
-              <div className="experience-item">
-                <div className="logo-container">
-                  <img src="image.png" alt="Dept of Agrarian Development" className="large-company-logo animated-logo" />
-                </div>
-                <div className="experience-content">
-                  <h4 className="role-title">Full Stack Developer</h4>
-                  <p className="company-name">Department of Agrarian Development</p>
-                  <span className="exp-date">Jun 2026 — Present</span>
-                </div>
-              </div>
-              <div className="experience-item">
-                <div className="logo-container">
-                  <img src="images (1).jpg" alt="IMBS Green Campus" className="large-company-logo animated-logo" />
-                </div>
-                <div className="experience-content">
-                  <h4 className="role-title">Information Technology Diploma </h4>
-                  <p className="company-name">IMBS Green Campus</p>
-                  <span className="exp-date"> 2025 May — 2026 June</span>
-                </div>
-              </div>
+          {/* Card 3: Experience & Education Hub with Animated Background & Filter Tabs */}
+          <Reveal id="experience" className="bento-card experience-card col-span-3 interactive-exp-card" delay={0.15}>
+            {/* Animated Background Glowing Blobs */}
+            <div className="exp-blob exp-blob-1"></div>
+            <div className="exp-blob exp-blob-2"></div>
 
-               <div className="experience-item">
-                <div className="logo-container">
-                  <img src="images r.png" alt="Rajarata University Srilanka" className="large-company-logo animated-logo" />
-                </div>
-                <div className="experience-content">
-                  <h4 className="role-title">English Cetificate</h4>
-                  <p className="company-name">Rajarata University Srilanka</p>
-                  <span className="exp-date"> 2023 Jan — 2024 Jan</span>
-                </div>
+            <div className="exp-header-row relative z-10">
+              <div className="section-label mb-0">~/experience & education --hub</div>
+              
+              {/* Filter Tabs */}
+              <div className="exp-filter-tabs">
+                <button 
+                  className={`exp-tab-btn ${expFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => setExpFilter('all')}
+                >
+                  All
+                </button>
+                <button 
+                  className={`exp-tab-btn ${expFilter === 'experience' ? 'active' : ''}`}
+                  onClick={() => setExpFilter('experience')}
+                >
+                  Experience
+                </button>
+                <button 
+                  className={`exp-tab-btn ${expFilter === 'education' ? 'active' : ''}`}
+                  onClick={() => setExpFilter('education')}
+                >
+                  Education
+                </button>
               </div>
+            </div>
 
-               <div className="experience-item">
-                <div className="logo-container">
-                  <img src="logo 2.png" alt="Rajarata University Srilanka" className="large-company-logo animated-logo" />
-                </div>
-                <div className="experience-content">
-                  <h4 className="role-title">Master Programme </h4>
-                  <p className="company-name">Developer Stack</p>
-                  <span className="exp-date"> 2025 April— Present</span>
-                </div>
-              </div>
-
-              <div className="experience-item">
-                <div className="logo-container">
-                  <img src="NSBM-LOGO.png" alt="NSBM" className="large-company-logo animated-logo" style={{animationDelay: '0.8s'}} />
-                </div>
-                <div className="experience-content">
-                  <h4 className="role-title">Software Engineering, B.Sc.</h4>
-                  <p className="company-name">NSBM Green University</p>
-                  <span className="exp-date">3rd Year Student</span>
-                </div>
-              </div>
+            <div className="experience-timeline relative z-10">
+              {filteredExperience.map((item) => (
+                <motion.div 
+                  key={item.id} 
+                  className="experience-item clickable-exp-item"
+                  onClick={() => setSelectedExpItem(item)}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  layout
+                >
+                  <div className="logo-container">
+                    <img src={item.logo} alt={item.organization} className="large-company-logo animated-logo" />
+                  </div>
+                  <div className="experience-content">
+                    <h4 className="role-title">{item.role}</h4>
+                    <p className="company-name">{item.organization}</p>
+                    <span className="exp-date">{item.date}</span>
+                    <span className="click-hint-text">Click for details →</span>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </Reveal>
 
@@ -416,6 +464,69 @@ function App() {
         </div>
       </main>
 
+      {/* Experience & Education Detail Modal Popup */}
+      <AnimatePresence>
+        {selectedExpItem && (
+          <div className="modal-backdrop" onClick={() => setSelectedExpItem(null)}>
+            <motion.div 
+              className="tech-stat-modal exp-detail-modal"
+              initial={{ opacity: 0, scale: 0.85, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 15 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button className="modal-close-btn tech-modal-close" onClick={() => setSelectedExpItem(null)}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+
+              <div className="exp-modal-top">
+                <img src={selectedExpItem.logo} alt={selectedExpItem.organization} className="exp-modal-logo" />
+                <div>
+                  <span className="tech-modal-tag">{selectedExpItem.type.toUpperCase()}</span>
+                  <h3>{selectedExpItem.role}</h3>
+                  <p className="exp-modal-org">{selectedExpItem.organization}</p>
+                </div>
+              </div>
+
+              <div className="exp-modal-body">
+                <div className="exp-modal-date-badge">
+                  <span>📅 {selectedExpItem.date}</span>
+                </div>
+                <p className="exp-modal-desc">{selectedExpItem.description}</p>
+              </div>
+
+              <div className="tech-modal-footer">
+                <p>Verified Portfolio Record</p>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Card: GitHub Activity & Stats */}
+          <Reveal className="bento-card col-span-3 github-stats-card" delay={0.22} direction="up">
+            <div className="section-label">~/github --activity-log</div>
+            <div className="github-content-grid">
+              {/* GitHub Stats Summary */}
+              <div className="github-stat-box-container">
+                <img 
+                  src="https://github-readme-stats.vercel.app/api?username=yourusername&show_icons=true&theme=tokyonight&hide_border=true&bg_color=1a1a1a&text_color=f3f4f6&icon_color=d9b0ff" 
+                  alt="Himaya's GitHub Stats" 
+                  className="github-img-responsive"
+                />
+              </div>
+              {/* GitHub Contribution Streak / Graph */}
+              <div className="github-streak-container">
+                <img 
+                  src="https://github-readme-streak-stats.herokuapp.com?user=yourusername&theme=tokyonight&hide_border=true&background=1a1a1a&side_text_color=f3f4f6&ring=d9b0ff&fire=ff1b6b&currStreakNum=f3f4f6" 
+                  alt="GitHub Streak" 
+                  className="github-img-responsive"
+                />
+              </div>
+            </div>
+          </Reveal>
+
       {/* Tech Stack Modal Popup */}
       <AnimatePresence>
         {selectedTech && (
@@ -532,10 +643,10 @@ function App() {
                 <a href={portfolioData.github} target="_blank" rel="noopener noreferrer" className="modal-social-pill">
                   <span>GitHub</span>
                 </a>
-                <a href="https://facebook.com/yourprofile" target="_blank" rel="noopener noreferrer" className="modal-social-pill">
+                <a href="https://www.facebook.com/share/1BgL6N36fW/" target="_blank" rel="noopener noreferrer" className="modal-social-pill">
                   <span>Facebook</span>
                 </a>
-                <a href="https://instagram.com/yourprofile" target="_blank" rel="noopener noreferrer" className="modal-social-pill">
+                <a href="https://www.instagram.com/himaperera2001?igsh=MTE4M2o2dGtxZzZkOQ==" target="_blank" rel="noopener noreferrer" className="modal-social-pill">
                   <span>Instagram</span>
                 </a>
                 <a href={`tel:${portfolioData.phone.replace(/\s+/g, '')}`} className="modal-social-pill phone-pill">
